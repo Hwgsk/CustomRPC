@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self'"
+        >
+        <meta
+            http-equiv="X-Content-Security-Policy"
+            content="default-src 'self'; script-src 'self'"
+        >
+        <title>Discord Custom Activity</title>
+    </head>
+    <body>
+        <main class="app-shell">
+            <header class="app-header">
+                <div>
+                    <p class="eyebrow">DISCORD RPC</p>
+                    <h1>디스코드 커스텀 활동</h1>
+                </div>
+                <p class="header-note">디스코드의 커스텀 활동을 설정하세요.</p>
+            </header>
+
+            <section class="application-panel">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="applicationHeading">애플리케이션 설정</h2>
+                        <p>디스코드 개발자 포털에서 애플리케이션을 생성하고, 클라이언트 ID를 입력해 주세요.</p>
+                    </div>
+                </div>
+                <form id="applicationForm" class="application-form">
+                    <p id="nowClientId" class="status-message" aria-live="polite"></p>
+                    <input id="clientIdInput" type="text" placeholder="클라이언트 ID를 입력하세요"required />
+                    <button type="submit" id="saveClientId" class="primary-button">저장</button>
+                    <p id="clientIdStatus" class="status-message" aria-live="polite"></p>
+                </form>
+                <p id="applicationStatus" class="status-message" aria-live="polite"></p>
+            </section>
+
+            <section class="activity-panel">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="activityHeading">활동 설정</h2>
+                        <p>커스텀 활동의 세부 정보를 입력해 주세요.</p>
+                    </div>
+                </div>
+                <form id="activityForm" class="activity-form">
+                    <a>활동 이름</a>
+                    <input id="activityNameInput" type="text" placeholder="기본 값 : Custom Activity"/>
+                    <br>
+                    <a>활동 세부 정보</a>
+                    <input id="activityDetailsInput" type="text" placeholder="기본 값 : Details"/>
+                    <br>
+                    <a>활동 상태</a>
+                    <input id="activityStateInput" type="text" placeholder="기본 값 : State"/>
+                </form>
+
+                <div class="detail-setting">
+                    <div>
+                        <h3 id="detailHeading">세부 설정</h3>
+                        <p>활동에 대한 세부 설정을 입력해 주세요. <br>일부 이미지는 표시되지 않을 수 있습니다. <br>URL의 길이가 300자를 초과하면 작동하지 않습니다.</p>
+                    </div>
+                </div>
+                <form id="imageForm" class="image-form">
+                    <a>큰 이미지 URL</a>
+                    <input id="largeImageKeyInput" type="text" placeholder="기본 값 : 없음"/>
+                    <br>
+                    <a>큰 이미지 텍스트</a>
+                    <input id="largeImageTextInput" type="text" placeholder="기본 값 : 없음"/>
+                    <br>
+                    <a>작은 이미지 URL</a>
+                    <input id="smallImageKeyInput" type="text" placeholder="기본 값 : 없음"/>
+                    <br>
+                    <a>작은 이미지 텍스트</a>
+                    <input id="smallImageTextInput" type="text" placeholder="기본 값 : 없음"/>
+                </form>
+            </section>
+
+            <br>
+            <button type="button" id="updateActivity" class="primary-button">활동 시작 / 업데이트</button>
+            <p id="activityStatus" class="status-message" aria-live="polite"></p>
+        </main>
+    </body>
+    <script src="../src/renderer.js"></script>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "custom-discord-activity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CustomDiscordActivity",
+  "license": "ISC",
+  "author": "Ne0n1",
+  "main": "src/main.js",
+    "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "dependencies": {
+    "@xhayper/discord-rpc": "^1.5.1"
+  }
+}
